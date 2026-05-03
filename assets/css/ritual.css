@@ -1,0 +1,525 @@
+/* ================================================
+   AURA BEAUTY — The Ritual Blog Styles
+   ================================================ */
+
+/* ─── Blog Hero ──────────────────────────────── */
+.ritual-hero {
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  position: relative;
+  padding-top: 80px;
+}
+
+.ritual-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  background: var(--cream-dark);
+}
+
+.ritual-hero-content .eyebrow { margin-bottom: 1.25rem; display: block; }
+
+.ritual-hero-content h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-hero-content h1 em { font-style: italic; color: var(--blush-deep); }
+
+.ritual-hero-content p {
+  font-size: 1.05rem;
+  max-width: 400px;
+  margin-bottom: 2rem;
+}
+
+.ritual-hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.ritual-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 0s;
+  will-change: transform;
+}
+
+/* ─── Category Filter ────────────────────────── */
+.blog-categories {
+  background: var(--white);
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--sand-light);
+  position: sticky;
+  top: 70px;
+  z-index: 100;
+}
+
+.category-scroll {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-scroll::-webkit-scrollbar { display: none; }
+
+.cat-tag {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid var(--sand);
+  color: var(--charcoal-mid);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cat-tag:hover, .cat-tag.active {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--cream);
+}
+
+/* ─── Featured Post ──────────────────────────── */
+.featured-post-section { background: var(--cream); padding: var(--space-lg) 0; }
+
+.featured-post {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 8px 40px rgba(44, 40, 36, 0.08);
+  transition: box-shadow var(--transition);
+}
+
+.featured-post:hover {
+  box-shadow: 0 20px 64px rgba(44, 40, 36, 0.14);
+}
+
+.featured-post-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.featured-post-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.featured-post:hover .featured-post-img img { transform: scale(1.04); }
+
+.featured-label {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+.featured-post-content {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.post-category {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.post-date {
+  font-size: 0.78rem;
+  color: var(--charcoal-soft);
+}
+
+.featured-post-content h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.featured-post-content p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sand-light);
+  margin-top: auto;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--sand));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+.author-info span {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  display: block;
+}
+
+.author-info small {
+  font-size: 0.72rem;
+  color: var(--charcoal-soft);
+}
+
+/* ─── Blog Grid ──────────────────────────────── */
+.blog-grid-section {
+  background: var(--cream);
+  padding: 0 0 var(--space-xl);
+}
+
+.blog-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.blog-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(44, 40, 36, 0.12);
+}
+
+.blog-card-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+}
+
+.blog-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.blog-card:hover .blog-card-img img { transform: scale(1.06); }
+
+.blog-card-body {
+  padding: 1.5rem;
+}
+
+.blog-card-body .post-meta { margin-bottom: 0.75rem; }
+
+.blog-card-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.blog-card-body p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  transition: gap var(--transition), color var(--transition);
+}
+
+.read-more:hover {
+  color: var(--gold);
+  gap: 0.7rem;
+}
+
+/* ─── Video Tutorial Card ────────────────────── */
+.video-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(44, 40, 36, 0.12);
+}
+
+.video-card-thumb {
+  position: relative;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.video-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: opacity 0.4s, transform 0.6s;
+}
+
+.video-card:hover .video-card-thumb img {
+  opacity: 0.65;
+  transform: scale(1.04);
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(250, 247, 242, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--charcoal);
+  font-size: 1.25rem;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.video-card:hover .play-btn {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--gold);
+}
+
+.video-duration {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(44, 40, 36, 0.75);
+  color: var(--cream);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+/* ─── Blog Sidebar ───────────────────────────── */
+.blog-sidebar {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar-widget {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.sidebar-widget h4 {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--sand-light);
+}
+
+/* Popular Posts */
+.popular-posts { display: flex; flex-direction: column; gap: 1rem; }
+
+.popular-post {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.popular-post-img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.popular-post-info h5 {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+  color: var(--charcoal);
+  transition: color var(--transition);
+}
+
+.popular-post:hover .popular-post-info h5 { color: var(--gold); }
+
+.popular-post-info small { font-size: 0.72rem; color: var(--charcoal-soft); }
+
+/* Tags Widget */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-cloud a {
+  font-size: 0.72rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-full);
+  color: var(--charcoal-mid);
+  transition: var(--transition);
+}
+
+.tag-cloud a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--charcoal);
+}
+
+/* Newsletter Sidebar */
+.sidebar-newsletter h4 { font-family: var(--font-serif); font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--charcoal); }
+
+.sidebar-newsletter p { font-size: 0.85rem; margin: 0.5rem 0 1rem; }
+
+.sidebar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sidebar-form input {
+  border: 1.5px solid var(--sand);
+  background: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.sidebar-form input:focus { border-color: var(--gold); }
+
+/* ─── Ritual Quote ───────────────────────────── */
+.ritual-quote {
+  background: var(--charcoal);
+  padding: var(--space-lg) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ritual-quote::before {
+  content: '"';
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-size: 20rem;
+  color: rgba(201, 169, 110, 0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ritual-quote blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.4;
+}
+
+.ritual-quote cite {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── Responsive Blog ─────────────────────────── */
+@media (max-width: 1024px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .blog-sidebar { position: static; }
+}
+
+@media (max-width: 768px) {
+  .ritual-hero { grid-template-columns: 1fr; }
+  .ritual-hero-image { display: none; }
+  .ritual-hero-content { padding: calc(var(--space-lg) + 80px) var(--space-sm) var(--space-md); }
+
+  .featured-post { grid-template-columns: 1fr; }
+  .featured-post-content { padding: 1.75rem; }
+
+  .blog-grid { grid-template-columns: 1fr; }
+}

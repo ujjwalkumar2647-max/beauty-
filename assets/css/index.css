@@ -1,0 +1,549 @@
+/* ================================================
+   AURA BEAUTY — Landing Page Styles
+   ================================================ */
+
+/* ─── Hero Section ───────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  transition: transform 0s;
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(250, 247, 242, 0.65) 0%,
+    rgba(232, 196, 188, 0.3) 50%,
+    rgba(250, 247, 242, 0.4) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-content .eyebrow {
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.hero-content h1 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+  line-height: 1.05;
+}
+
+.hero-content h1 em {
+  font-style: italic;
+  color: var(--blush-deep);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 460px;
+  margin-bottom: 2.5rem;
+  color: var(--charcoal-mid);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--charcoal-soft);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.hero-scroll-indicator::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ─── Marquee Strip ──────────────────────────── */
+.marquee-strip {
+  background: var(--charcoal);
+  color: var(--sand-light);
+  padding: 0.75rem 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  animation: marqueeScroll 22s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.marquee-track span {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.marquee-track span::after {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.6rem;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Promise Strip ──────────────────────────── */
+.promise-strip {
+  background: var(--cream-dark);
+  padding: 1.5rem 0;
+}
+
+.promise-items {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal-mid);
+}
+
+.promise-item i { color: var(--gold); font-size: 1rem; }
+
+/* ─── Best Sellers ───────────────────────────── */
+.bestsellers { background: var(--cream); }
+
+.slider-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex: 0 0 calc(25% - 1.15rem);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(44, 40, 36, 0.12);
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--cream-dark);
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+}
+
+.product-badge.vegan { background: rgba(110, 231, 183, 0.15); border-color: #6EE7B7; color: #059669; }
+.product-badge.cruelty-free { background: rgba(232, 196, 188, 0.3); border-color: var(--blush-deep); color: var(--blush-deep); }
+.product-badge.bestseller { background: rgba(201, 169, 110, 0.15); border-color: var(--gold); color: var(--gold); }
+
+.product-quick-view {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(44, 40, 36, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  text-align: center;
+  padding: 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--ease-smooth);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.product-card:hover .product-quick-view { transform: translateY(0); }
+
+.product-info {
+  padding: 1.25rem;
+}
+
+.product-info h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  color: var(--charcoal);
+}
+
+.product-info .product-sub {
+  font-size: 0.78rem;
+  color: var(--charcoal-soft);
+  margin-bottom: 0.75rem;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--charcoal);
+}
+
+.product-add {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--charcoal);
+  color: var(--cream);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.product-add:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  transform: scale(1.1);
+}
+
+/* Slider Nav */
+.slider-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.slider-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--charcoal);
+  background: transparent;
+  color: var(--charcoal);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.slider-btn:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.slider-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.slider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.slider-dot.active {
+  background: var(--charcoal);
+  transform: scale(1.4);
+}
+
+/* ─── Ingredients Section ────────────────────── */
+.ingredients {
+  background: linear-gradient(160deg, var(--cream-dark) 0%, var(--cream) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.ingredients::before {
+  content: 'INGREDIENTS';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: 12vw;
+  font-weight: 300;
+  color: rgba(201, 169, 110, 0.06);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.ingredient-card {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.ingredient-card:hover {
+  background: var(--white);
+  box-shadow: 0 12px 40px rgba(44, 40, 36, 0.08);
+  transform: translateY(-4px);
+}
+
+.ingredient-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cream-dark), var(--sand-light));
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.ingredient-card:hover .ingredient-icon {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  transform: scale(1.1) rotate(10deg);
+}
+
+.ingredient-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.ingredient-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* ─── Brand Story / About Strip ──────────────── */
+.brand-story {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: var(--space-xl) 0;
+}
+
+.brand-story-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.brand-story-image {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+
+.brand-story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-story-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44, 40, 36, 0.5), transparent);
+  z-index: 1;
+}
+
+.brand-story-content .eyebrow { margin-bottom: 1rem; display: block; }
+
+.brand-story-content h2 { color: var(--cream); margin-bottom: 1.5rem; }
+
+.brand-story-content p {
+  color: rgba(250, 247, 242, 0.7);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.stat-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.stat-item p {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.5);
+}
+
+/* ─── Newsletter ─────────────────────────────── */
+.newsletter {
+  background: var(--cream);
+  text-align: center;
+}
+
+.newsletter-inner {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.newsletter h2 { margin-bottom: 1rem; }
+
+.newsletter p { margin-bottom: 2rem; }
+
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  border: 1.5px solid var(--charcoal);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  padding: 1rem 1.5rem;
+  color: var(--charcoal);
+  outline: none;
+}
+
+.newsletter-form input::placeholder { color: var(--charcoal-soft); }
+
+.newsletter-form button {
+  border-radius: 0;
+  padding: 0.9rem 1.75rem;
+}
+
+/* ─── Responsive Hero ─────────────────────────── */
+@media (max-width: 768px) {
+  .hero-content { max-width: 100%; }
+  .hero-content h1 { font-size: 3.5rem; }
+
+  .brand-story-inner { grid-template-columns: 1fr; }
+  .brand-story-image { aspect-ratio: 16/9; }
+
+  .product-card { flex: 0 0 calc(80vw); }
+
+  .stat-row { gap: 1.5rem; }
+
+  .newsletter-form { flex-direction: column; border-radius: var(--radius-md); }
+  .newsletter-form button { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+}
